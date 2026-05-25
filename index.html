@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PTHR3 DENIM — A personal archive of one-of-one hand-treated denim. No seasons, no restocks, no copies.">
+  <title>PTHR3 DENIM — Archive</title>
+
+  <!-- =====================================================
+       DOMAIN / SEO CONFIG
+       If your domain ever changes, update the three lines
+       below that contain the full URL. Search for
+       "pthr3denium.foo" in this file to find them all.
+  ====================================================== -->
+
+  <!-- Canonical URL — tells Google which URL is authoritative.
+       Prevents duplicate-content penalties if the site is
+       ever reachable at multiple addresses (e.g. the hosting
+       provider's default subdomain AND your custom domain). -->
+  <link rel="canonical" href="https://pthr3denium.foo/">
+
+  <!-- Open Graph — controls the preview card when this URL
+       is shared on Instagram, Twitter/X, iMessage, Discord, etc. -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://pthr3denium.foo/">
+  <meta property="og:title"       content="PTHR3 DENIM — Archive">
+  <meta property="og:description" content="A personal archive of one-of-one hand-treated denim. No seasons, no restocks, no copies.">
+  <!-- og:image — the thumbnail shown in link previews.
+       Replace the filename with a real image once you have one.
+       Must be an absolute URL (starts with https://). Ideal size: 1200×630px. -->
+  <meta property="og:image"       content="https://pthr3denium.foo/pics/collage/IMG_2668.jpg">
+
+  <!-- Twitter/X card (uses og: tags as fallback, but explicit is better) -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="PTHR3 DENIM — Archive">
+  <meta name="twitter:description" content="A personal archive of one-of-one hand-treated denim. No seasons, no restocks, no copies.">
+  <meta name="twitter:image"       content="https://pthr3denium.foo/pics/collage/IMG_2668.jpg">
+
+  <!-- Fonts: Bebas Neue (display) · Playfair Display (italic accent) · DM Mono (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       MOBILE DRAWER NAV
+       Hidden off-screen. JS slides it in when hamburger is clicked.
+       Lives outside <nav> so it can cover the full viewport.
+  ====================================================== -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul>
+      <li><a href="#archive">Archive</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#inquire">Inquire</a></li>
+    </ul>
+    <div class="drawer-footer">
+      &#10022; Origin Collection &mdash; Est. 2025
+    </div>
+  </div>
+
+  <!-- Dim backdrop behind the drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+
+  <!-- =====================================================
+       NAVIGATION
+       Fixed top bar. JS adds .scrolled class on scroll.
+       .nav-logo-img and .nav-hamburger srcs set by JS.
+  ====================================================== -->
+  <nav class="nav" id="mainNav">
+
+    <a href="#" class="nav-logo">
+      <img class="nav-logo-img js-logo" src="" alt="PTHR3 logo">
+      <span class="nav-logo-text">PTHR<span>3</span> DENIM</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#archive">Archive</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#inquire" class="nav-cta">Inquire</a></li>
+    </ul>
+
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </nav>
+
+
+  <!-- =====================================================
+       HERO
+       Full-viewport section. Image + gradient + animated lines.
+       hero-bg src set by JS.
+  ====================================================== -->
+  <section class="hero">
+
+    <img class="hero-bg" id="heroBg" src="" alt="PTHR3 Denim — Origin Collection overview">
+    <div class="hero-grad"></div>
+
+    <!-- Decorative animated vertical lines -->
+    <div class="smoke-line sl1"></div>
+    <div class="smoke-line sl2"></div>
+    <div class="smoke-line sl3"></div>
+
+    <div class="hero-content">
+
+      <div class="hero-badge">
+        <span class="pip"></span>
+        <span>Origin Collection &mdash; Est. 2025</span>
+      </div>
+
+      <h1 class="hero-title">
+        NOT A<br>
+        <em>brand.</em><br>
+        AN ARCHIVE.
+      </h1>
+
+      <p class="hero-sub">
+        Every pair is a one-of-one artifact. No seasons.
+        No restocks. No copies. Once it exists&nbsp;&mdash;
+        it exists forever.
+      </p>
+
+    </div>
+
+    <!-- Clickable scroll-down indicator -->
+    <a href="#archive" class="hero-scroll" aria-label="Scroll to archive">
+      <span class="hero-scroll-text">Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </a>
+
+  </section>
+
+
+  <!-- =====================================================
+       TICKER
+       Scrolling text strip between hero and archive.
+  ====================================================== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <!-- Duplicated segment so the loop is seamless -->
+      <div class="ticker-segment">
+        <span>One of one</span><div class="ticker-dot"></div>
+        <span>No restocks</span><div class="ticker-dot"></div>
+        <span>Origin Collection</span><div class="ticker-dot"></div>
+        <span>Hand treated</span><div class="ticker-dot"></div>
+        <span>Est. 2025</span><div class="ticker-dot"></div>
+        <span>Personal archive</span><div class="ticker-dot"></div>
+        <span>Never duplicated</span><div class="ticker-dot"></div>
+        <span>Pthr3 Denim</span><div class="ticker-dot"></div>
+      </div>
+      <div class="ticker-segment" aria-hidden="true">
+        <span>One of one</span><div class="ticker-dot"></div>
+        <span>No restocks</span><div class="ticker-dot"></div>
+        <span>Origin Collection</span><div class="ticker-dot"></div>
+        <span>Hand treated</span><div class="ticker-dot"></div>
+        <span>Est. 2025</span><div class="ticker-dot"></div>
+        <span>Personal archive</span><div class="ticker-dot"></div>
+        <span>Never duplicated</span><div class="ticker-dot"></div>
+        <span>Pthr3 Denim</span><div class="ticker-dot"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       ORIGIN BANNER
+       Context strip explaining the collection.
+  ====================================================== -->
+  <div class="origin-banner">
+    <span class="ob-label">&#10022; Origin Collection</span>
+    <div class="ob-sep"></div>
+    <p class="ob-text">
+      These 6 pieces are the personal archive &mdash; the foundation
+      Pthr3 Denim was built on. Not for sale. Here forever.
+    </p>
+  </div>
+
+
+  <!-- =====================================================
+       ARCHIVE SECTION
+       Section header · filter tabs · 2-col grid of piece cards.
+
+       TO ADD A NEW PIECE:
+       1. Add image key(s) to IMGS in js/main.js
+       2. Add an object to the pieces[] array in js/main.js
+       3. Copy a .piece-card block, update data-idx (next number),
+          id="cardN", alt text, and overlay text
+       4. Update the "4 pieces" count in .section-count below
+  ====================================================== -->
+  <section id="archive">
+
+    <div class="section-header reveal">
+      <div>
+        <p class="eyebrow">The Archive</p>
+        <h2 class="section-title">All Pieces</h2>
+      </div>
+      <span class="section-count">6 pieces &middot; Origin</span>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterPieces('all', this)">All</button>
+      <button class="filter-btn"        onclick="filterPieces('personal', this)">Personal Archive</button>
+    </div>
+
+    <!-- Grid: first card is full-width landscape, others are 3:4 portrait -->
+    <div class="archive-grid">
+
+      <!-- PTH3-001 — Stormcloud — full-width featured card -->
+      <div class="piece-card" data-status="personal" data-idx="0" onclick="openPiece(0)">
+        <img class="piece-img" id="card0" src="" alt="Stormcloud — PTH3-001">
+        <div class="piece-overlay">
+          <div class="piece-status">Personal Archive</div>
+          <div class="piece-number">
+            <span class="pip"></span>PTH3&ndash;001 &middot; Origin
+          </div>
+          <div class="piece-name">Stormcloud</div>
+          <div class="piece-meta">Black smoke wash &middot; Distressed &middot; 38&times;30</div>
+          <div class="piece-view">View piece</div>
+        </div>
+      </div>
+
+      <!-- PTH3-002 — Void -->
+      <div class="piece-card" data-status="personal" data-idx="1" onclick="openPiece(1)">
+        <img class="piece-img" id="card1" src="" alt="Void — PTH3-002">
+        <div class="piece-overlay">
+          <div class="piece-status">Personal Archive</div>
+          <div class="piece-number">
+            <span class="pip"></span>PTH3&ndash;002 &middot; Origin
+          </div>
+          <div class="piece-name">Void</div>
+          <div class="piece-meta">All-black liquid bleach &middot; 38&times;30</div>
+          <div class="piece-view">View piece</div>
+        </div>
+      </div>
+
+      <!-- PTH3-003 — Riptide -->
+      <div class="piece-card" data-status="personal" data-idx="2" onclick="openPiece(2)">
+        <img class="piece-img" id="card2" src="" alt="Riptide — PTH3-003">
+        <div class="piece-overlay">
+          <div class="piece-status">Personal Archive</div>
+          <div class="piece-number">
+            <span class="pip"></span>PTH3&ndash;003 &middot; Origin
+          </div>
+          <div class="piece-name">Riptide</div>
+          <div class="piece-meta">Mid-blue bleach explosion &middot; Raw hem &middot; 38&times;30</div>
+          <div class="piece-view">View piece</div>
+        </div>
+      </div>
+
+      <!-- PTH3-004 — Tide -->
+      <div class="piece-card" data-status="personal" data-idx="3" onclick="openPiece(3)">
+        <img class="piece-img" id="card3" src="" alt="Tide — PTH3-004">
+        <div class="piece-overlay">
+          <div class="piece-status">Personal Archive</div>
+          <div class="piece-number">
+            <span class="pip"></span>PTH3&ndash;004 &middot; Origin
+          </div>
+          <div class="piece-name">Tide</div>
+          <div class="piece-meta">Light blue marble bleach &middot; Clean finish &middot; 38&times;30</div>
+          <div class="piece-view">View piece</div>
+        </div>
+      </div>
+
+      <!-- PTH3-005 — Ghost -->
+      <div class="piece-card" data-status="personal" data-idx="4" onclick="openPiece(4)">
+        <img class="piece-img" id="card4" src="" alt="Ghost — PTH3-005">
+        <div class="piece-overlay">
+          <div class="piece-status">Personal Archive</div>
+          <div class="piece-number">
+            <span class="pip"></span>PTH3&ndash;005 &middot; Origin
+          </div>
+          <div class="piece-name">Ghost</div>
+          <div class="piece-meta">White/cream base &middot; Filtered bleach &middot; 38&times;30</div>
+          <div class="piece-view">View piece</div>
+        </div>
+      </div>
+
+      <!-- PTH3-006 — Rust — full-width closing card -->
+      <div class="piece-card" data-status="personal" data-idx="5" onclick="openPiece(5)">
+        <img class="piece-img" id="card5" src="" alt="Rust — PTH3-006">
+        <div class="piece-overlay">
+          <div class="piece-status">Personal Archive</div>
+          <div class="piece-number">
+            <span class="pip"></span>PTH3&ndash;006 &middot; Origin
+          </div>
+          <div class="piece-name">Rust</div>
+          <div class="piece-meta">Amber/yellow stain treatment &middot; Raw finish &middot; 38&times;30</div>
+          <div class="piece-view">View piece</div>
+        </div>
+      </div>
+
+    </div><!-- /archive-grid -->
+
+  </section>
+
+
+  <!-- =====================================================
+       PROCESS SECTION
+       Split layout: image left, text right.
+       processImg src set by JS.
+  ====================================================== -->
+  <section id="process" class="process">
+
+    <div class="process-inner">
+
+      <!-- Left — material / process image -->
+      <div class="process-img-wrap reveal">
+        <img class="process-img" id="processImg" src="" alt="Denim treatment process — material detail">
+        <span class="process-img-label">Material &mdash; Hand treatment</span>
+      </div>
+
+      <!-- Right — text -->
+      <div class="process-text">
+
+        <div class="reveal">
+          <p class="eyebrow">The Work</p>
+          <h2 class="process-heading">
+            Every<br>
+            pair is<br>
+            <em>made.</em>
+          </h2>
+        </div>
+
+        <p class="process-body reveal">
+          No factories. No machines. Each piece is treated by hand &mdash;
+          bleach applied to raw denim, patterns allowed to form on their
+          own terms. The result is never fully predictable, which is the point.
+        </p>
+
+        <!-- Three-step breakdown -->
+        <div class="process-steps reveal-group">
+
+          <div class="process-step">
+            <span class="step-num">01</span>
+            <div class="step-text">
+              <strong>Base Selection</strong>
+              Raw denim chosen for weight, weave, and how it will accept bleach.
+              Each pair starts with its own character.
+            </div>
+          </div>
+
+          <div class="process-step">
+            <span class="step-num">02</span>
+            <div class="step-text">
+              <strong>Treatment</strong>
+              Bleach, water, and time. The fabric is folded, twisted, pooled, or
+              crinkled depending on the intended pattern. No two treatments are alike.
+            </div>
+          </div>
+
+          <div class="process-step">
+            <span class="step-num">03</span>
+            <div class="step-text">
+              <strong>Archive</strong>
+              Each piece is documented, catalogued, and archived permanently.
+              Once complete, it will never be remade.
+            </div>
+          </div>
+
+        </div>
+
+      </div><!-- /process-text -->
+
+    </div><!-- /process-inner -->
+
+    <!-- Three workspace/inventory images below the split -->
+    <div class="process-strip">
+      <img class="process-strip-img" src="" alt="Workspace detail">
+      <img class="process-strip-img" src="" alt="Archive inventory">
+      <img class="process-strip-img" src="" alt="Material texture">
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       ABOUT SECTION
+       Large manifesto type + brand story split layout.
+       aboutBg src set by JS.
+  ====================================================== -->
+  <section id="about" class="about">
+
+    <!-- Faint atmospheric background image -->
+    <img class="about-bg" id="aboutBg" src="" alt="">
+
+    <div class="about-inner">
+
+      <!-- Manifesto headline -->
+      <div class="manifesto-block">
+        <div class="mf-line reveal">EVERY</div>
+        <div class="mf-line hi reveal"><span class="r">PAIR</span> IS THE</div>
+        <div class="mf-line hi reveal">RELEASE.</div>
+      </div>
+
+      <!-- Story split -->
+      <div class="about-story">
+
+        <div class="about-story-lead reveal">
+          Not a brand.<br>
+          Not a label.<br>
+          An <em>archive.</em>
+        </div>
+
+        <div class="about-story-body reveal">
+          <p>
+            Pthr3 Denim started as an experiment &mdash; one pair of black jeans,
+            a bottle of bleach, and no plan. What came out of that first session
+            was <strong>Stormcloud</strong>: a piece that looked like nothing that
+            had been made before, because it hadn't been designed. It had happened.
+          </p>
+          <p>
+            That became the rule. No templates. No target aesthetics.
+            Each piece starts with raw denim and ends wherever the treatment
+            takes it. The process dictates the outcome, not the other way around.
+          </p>
+          <p>
+            The Origin Collection &mdash; these six pieces &mdash; will
+            never be sold, replicated, or taken out of the archive.
+            They are the foundation. Everything that comes next is built
+            on what they proved was possible.
+          </p>
+        </div>
+
+      </div><!-- /about-story -->
+
+      <!-- Stats row -->
+      <div class="about-stats reveal-group">
+        <div class="stat-item">
+          <span class="stat-num">6</span>
+          <span class="stat-label">Origin pieces</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">1/1</span>
+          <span class="stat-label">Every piece</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">0</span>
+          <span class="stat-label">Restocks ever</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">2025</span>
+          <span class="stat-label">Archive started</span>
+        </div>
+      </div>
+
+    </div><!-- /about-inner -->
+
+  </section>
+
+
+  <!-- =====================================================
+       INQUIRY SECTION
+       Custom acquisition + contact methods.
+  ====================================================== -->
+  <section id="inquire" class="inquire">
+
+    <!-- Very faint atmospheric background — src set by JS (IMGS.ghost_2) -->
+    <img class="inquire-bg" id="inquireBg" src="" alt="">
+
+    <div class="inquire-inner">
+
+      <!-- Left — heading -->
+      <div>
+        <p class="eyebrow reveal">Custom Acquisitions</p>
+        <h2 class="inquire-heading reveal">
+          ACQUIRE<br>
+          A <em>piece.</em>
+        </h2>
+        <p class="inquire-sub reveal">
+          The Origin Collection is personal and not available.
+          Future pieces &mdash; each a one-of-one &mdash; are available
+          through direct inquiry only. No drops. No waitlists.
+          Reach out, describe what you're after, and we go from there.
+        </p>
+      </div>
+
+      <!-- Right — contact methods -->
+      <div class="inquire-methods reveal">
+
+        <div class="inquire-method">
+          <span class="method-label">Direct Inquiry</span>
+          <span class="method-value">
+            <a href="mailto:pthr3denim@gmail.com">pthr3denim@gmail.com</a>
+          </span>
+          <span class="method-note">
+            Describe the treatment style, base, and size you're after.
+            Response within 48 hours.
+          </span>
+        </div>
+
+        <div class="inquire-method">
+          <span class="method-label">Instagram</span>
+          <span class="method-value">
+            <a href="https://instagram.com" target="_blank" rel="noopener">@pthr3denim</a>
+          </span>
+          <span class="method-note">
+            DMs open. See process shots, upcoming pieces, and archive documentation.
+          </span>
+        </div>
+
+        <div class="inquire-method">
+          <span class="method-label">Location</span>
+          <span class="method-value">Available worldwide</span>
+          <span class="method-note">
+            All pieces ship securely. Authentication documentation included with every order.
+          </span>
+        </div>
+
+        <div class="inquire-note">
+          <strong>Note on custom orders:</strong> Each piece is made once the
+          inquiry is confirmed. Lead time varies depending on the treatment
+          complexity &mdash; typically 1&ndash;3 weeks from confirmation.
+        </div>
+
+      </div>
+
+    </div><!-- /inquire-inner -->
+
+  </section>
+
+
+  <!-- =====================================================
+       FOOTER
+       Three-zone layout: logo + nav columns + contact block.
+       Integrated contact — no separate contact page needed.
+  ====================================================== -->
+  <footer class="footer" id="contact">
+
+    <div class="footer-top">
+
+      <!-- Logo + tagline -->
+      <div class="footer-logo">
+        <img class="footer-logo-img js-logo" src="" alt="PTHR3 Denim logo">
+        <div class="footer-logo-text">PTHR3</div>
+        <p class="footer-tagline">The archive is the brand</p>
+      </div>
+
+      <!-- Nav link columns -->
+      <nav class="footer-nav" aria-label="Footer navigation">
+
+        <div class="footer-nav-col">
+          <h4>Archive</h4>
+          <ul>
+            <li><a href="#archive">All Pieces</a></li>
+            <li><a href="#archive">Origin Collection</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>Acquire</h4>
+          <ul>
+            <li><a href="#inquire">Custom Orders</a></li>
+            <li><a href="#inquire">Inquiry Process</a></li>
+            <li><a href="#inquire">Authentication</a></li>
+            <li><a href="#inquire">Shipping</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Purchase Agreement</a></li>
+            <li><a href="#">Care Guide</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+
+      </nav>
+
+      <!-- Contact block -->
+      <div class="footer-contact">
+        <h4>Contact</h4>
+
+        <div class="footer-contact-item">
+          <span>Email</span>
+          <a href="mailto:pthr3denim@gmail.com">pthr3denim@gmail.com</a>
+        </div>
+
+        <div class="footer-contact-item">
+          <span>Instagram</span>
+          <a href="https://instagram.com" target="_blank" rel="noopener">@pthr3denim</a>
+        </div>
+
+        <div class="footer-contact-item">
+          <span>Response time</span>
+          <span>Within 48 hours</span>
+        </div>
+
+      </div>
+
+    </div><!-- /footer-top -->
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; 2025 PTHR3 DENIM. All pieces are one-of-one originals.
+        No reproduction permitted.
+      </p>
+      <ul class="footer-legal">
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Authentication</a></li>
+      </ul>
+    </div>
+
+  </footer>
+
+
+  <!-- =====================================================
+       MODAL OVERLAY
+       Desktop: two-column (image left · info right).
+       Mobile: single-column stacked.
+       JS adds/removes .open class. Escape or backdrop click closes.
+       Arrow keys navigate images. Touch swipe works on mobile.
+  ====================================================== -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+
+    <!-- Fixed close button -->
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&#10005; Close</button>
+
+    <div class="modal-content">
+
+      <!-- Left column: image + dots + thumbs -->
+      <div class="modal-img-col">
+
+        <div class="modal-img-wrap">
+          <img id="mHeroImg" class="modal-hero-img" src="" alt="">
+          <!-- Dot indicators — injected by JS -->
+          <div class="modal-dots" id="mDots"></div>
+        </div>
+
+        <!-- Thumbnail strip — injected by JS -->
+        <div class="thumb-strip" id="mThumbs"></div>
+
+      </div><!-- /modal-img-col -->
+
+      <!-- Right column: all text + details -->
+      <div class="modal-info-col">
+
+        <div class="modal-collection-tag">
+          <span class="pip"></span>
+          <span>Origin Collection</span>
+        </div>
+
+        <!-- Piece number e.g. PTH3–001 -->
+        <div class="modal-eyebrow" id="mNum"></div>
+
+        <!-- Piece name e.g. Stormcloud -->
+        <div class="modal-title" id="mName"></div>
+
+        <!-- Detail rows -->
+        <div class="detail-row">
+          <span class="d-label">Status</span>
+          <span class="d-value" id="mStat"></span>
+        </div>
+        <div class="detail-row">
+          <span class="d-label">Size</span>
+          <span class="d-value" id="mSize"></span>
+        </div>
+        <div class="detail-row">
+          <span class="d-label">Treatment</span>
+          <span class="d-value" id="mTreat"></span>
+        </div>
+        <div class="detail-row">
+          <span class="d-label">Collection</span>
+          <span class="d-value" id="mColl"></span>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Story -->
+        <p class="modal-story" id="mStory"></p>
+
+        <!-- Tag chips — injected by JS -->
+        <div class="tags" id="mTags"></div>
+
+        <!-- Label bar -->
+        <button class="modal-cta">Personal Archive &mdash; Origin Collection</button>
+
+        <!-- Prev / Next piece navigation -->
+        <div class="modal-nav">
+          <button class="modal-nav-btn" id="mPrev" onclick="prevPiece()">← Prev</button>
+          <button class="modal-nav-btn" id="mNext" onclick="nextPiece()">Next →</button>
+        </div>
+
+      </div><!-- /modal-info-col -->
+
+    </div><!-- /modal-content -->
+
+  </div><!-- /modal-overlay -->
+
+
+  <!-- JS loaded last so the DOM is fully parsed before it runs -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

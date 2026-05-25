@@ -1,0 +1,10 @@
+# robots.txt — PTHR3 DENIM
+# Tells search engine crawlers what they're allowed to index.
+#
+# If your domain changes, update the Sitemap line below.
+
+User-agent: *
+Allow: /
+
+# Points crawlers to your sitemap (create sitemap.xml when you're ready to launch)
+Sitemap: https://pthr3denium.foo/sitemap.xml
